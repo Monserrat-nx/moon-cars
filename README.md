@@ -159,5 +159,25 @@ Las fotos de los productos de prueba están guardadas dentro de `database/carros
 |---|---|---|---|
 | Llanta Michelin | [Ford Wheel with Michelin Primacy AS Tire](https://commons.wikimedia.org/wiki/File:Ford_Wheel_with_Michelin_Primacy_AS_Tire.jpg) | TaurusEmerald | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Batería LTH | [Photo-CarBattery](https://commons.wikimedia.org/wiki/File:Photo-CarBattery.jpg) | Shaddack | Dominio público |
+| Versa | [2020 Nissan Versa S 1.6l.jpg](https://commons.wikimedia.org/wiki/File:2020_Nissan_Versa_S_1.6l.jpg) | Ghostofakina | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Aveo LT | [Chevrolet Aveo LT Sedan - Denpasar, 4 Mei 2018 - depan.jpg](https://commons.wikimedia.org/wiki/File:Chevrolet_Aveo_LT_Sedan_-_Denpasar,_4_Mei_2018_-_depan.jpg) | Sabung.hamster | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Corolla LE | [2020 Toyota Corolla LE sedan.jpg](https://commons.wikimedia.org/wiki/File:2020_Toyota_Corolla_LE_sedan.jpg) | Ee2mba | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Civic LX | [2022 Honda Civic LX Sedan, front right, 11-02-2022.jpg](https://commons.wikimedia.org/wiki/File:2022_Honda_Civic_LX_Sedan,_front_right,_11-02-2022.jpg) | MercurySable99 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Mazda3 Sedán | [Osaka Auto Messe 2019 (382) - Mazda3 SEDAN (BP).jpg](https://commons.wikimedia.org/wiki/File:Osaka_Auto_Messe_2019_(382)_-_Mazda3_SEDAN_(BP).jpg) | Tokumeigakarinoaoshima | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Golf GTI | [VOLKSWAGEN GOLF GTI (Mk7, Typ 5G) MACAU.jpg](https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_GOLF_GTI_(Mk7,_Typ_5G)_MACAU.jpg) | Dinkun Chen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Rio Sedán | [Kia Rio Sedan YB.jpg](https://commons.wikimedia.org/wiki/File:Kia_Rio_Sedan_YB.jpg) | Bull-Doser | Public domain |
+| Tucson Híbrida | [Hyundai Tucson (NX4) PHEV IMG 4375.jpg](https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_(NX4)_PHEV_IMG_4375.jpg) | Alexander Migl | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Camaro SS | [2019 Chevrolet Camaro SS (44586).jpg](https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Camaro_SS_(44586).jpg) | Calreyn88 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Hilux GR Sport | [Toyota HiLux GR Sport 1X7A7281.jpg](https://commons.wikimedia.org/wiki/File:Toyota_HiLux_GR_Sport_1X7A7281.jpg) | Alexander-93 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Balatas de Freno (juego) | [Brake pad.jpg](https://commons.wikimedia.org/wiki/File:Brake_pad.jpg) | A7N8X | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Disco de Freno (par) | [Discos de freno de Renault Clio - (3).jpg](https://commons.wikimedia.org/wiki/File:Discos_de_freno_de_Renault_Clio_-_(3).jpg) | Just a Man | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| Filtro de Aceite | [Bosch Oil Filter.JPG](https://commons.wikimedia.org/wiki/File:Bosch_Oil_Filter.JPG) | Schumi4ever | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Filtro de Aire | [Air filter for Toyota 1KR-FE.jpg](https://commons.wikimedia.org/wiki/File:Air_filter_for_Toyota_1KR-FE.jpg) | Ilya Plekhanov | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Bujía | [Bujía Bosch Yttrium Super Plus.JPG](https://commons.wikimedia.org/wiki/File:Buj%C3%ADa_Bosch_Yttrium_Super_Plus.JPG) | Schumi4ever | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Amortiguador Delantero | [Amortiguador Corven Renault Clio - (4).jpg](https://commons.wikimedia.org/wiki/File:Amortiguador_Corven_Renault_Clio_-_(4).jpg) | Just a Man | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
+| Alternador | [Alternator.jpg](https://commons.wikimedia.org/wiki/File:Alternator.jpg) | Angelsharum | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Radiador | [Radiateur r4.JPG](https://commons.wikimedia.org/wiki/File:Radiateur_r4.JPG) | Snoopy1974 | Public domain |
+| Faro Delantero | [1a Alfa Romeo 159 (gruppo ottico anteriore).JPG](https://commons.wikimedia.org/wiki/File:1a_Alfa_Romeo_159_(gruppo_ottico_anteriore).JPG) | Pava | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| Limpiaparabrisas (par) | [Car windshield wiper displayed.jpg](https://commons.wikimedia.org/wiki/File:Car_windshield_wiper_displayed.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 
-Fuente: [Wikimedia Commons](https://commons.wikimedia.org). Las imágenes se redujeron a 960 px de ancho.
+Fuente: [Wikimedia Commons](https://commons.wikimedia.org). Las imágenes se redujeron a 960 px de ancho. Todas tienen licencia libre (dominio público o Creative Commons).
