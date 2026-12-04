@@ -29,3 +29,8 @@ desktop.ini
 # =========================
 CLAUDE.md
 .claude/
+
+# =========================
+# ARCHIVOS TEMPORALES DE OFFICE
+# =========================
+~$*
