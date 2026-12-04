@@ -35,10 +35,8 @@ PRODUCTOS_POR_SECCION = 5
 @app.route("/")
 def inicio():
 
-    # La primera vez que alguien entra ve la pantalla de inicio de sesión.
-    # Si inicia sesión o elige "Continuar sin cuenta", ya ve la página normal.
-    if "usuario_id" not in session and not session.get("invitado"):
-        return redirect(url_for("login"))
+    # La página abre directamente en el inicio (con o sin sesión).
+    # Para entrar a su cuenta, el usuario usa el botón "Iniciar sesión" del menú.
 
     # Productos destacados por categoría, sacados de la BD
     secciones = []
