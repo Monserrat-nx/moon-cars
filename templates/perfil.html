@@ -4,67 +4,359 @@
 
 {% block contenido %}
 
-    <!-- PERFIL -->
+    {% if resumen is defined %}
 
-    <div class="card tarjeta-mc tarjeta-centrada text-center">
+        <!-- =========================================
+             PANEL DEL CLIENTE
+        ========================================== -->
 
-        <div class="card-body p-4 p-md-5">
+        <!-- SALUDO -->
 
-            <div class="perfil-avatar mx-auto mb-3">
-                {{ usuario.nombre[:1] | upper }}
+        <section class="saludo-cliente mb-4">
+
+            <h2 class="titulo-seccion mb-1">
+                ¡{{ saludo }}, {{ usuario.nombre.split(' ')[0] }}!
+            </h2>
+
+            <p class="text-secondary mb-0">
+                Este es tu espacio en Moon-cars: tus datos, tus pedidos y productos que te pueden interesar.
+            </p>
+
+        </section>
+
+
+        <div class="row g-4">
+
+            <!-- COLUMNA IZQUIERDA: DATOS DEL USUARIO -->
+
+            <div class="col-lg-4">
+
+                <div class="card tarjeta-mc text-center h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="perfil-avatar mx-auto mb-3">
+                            {{ usuario.nombre[:1] | upper }}
+                        </div>
+
+                        <h3 class="perfil-nombre h4">{{ usuario.nombre }}</h3>
+
+                        <span class="badge rounded-pill text-bg-danger mb-3">{{ usuario.rol }}</span>
+
+                        <ul class="list-group list-group-flush text-start my-3">
+
+                            <li class="list-group-item bg-transparent">
+                                <i class="fa-solid fa-user text-danger"></i>
+                                <strong>Nombre:</strong> {{ usuario.nombre }}
+                            </li>
+
+                            <li class="list-group-item bg-transparent text-break">
+                                <i class="fa-solid fa-envelope text-danger"></i>
+                                <strong>Correo:</strong> {{ usuario.correo }}
+                            </li>
+
+                            <li class="list-group-item bg-transparent">
+                                <i class="fa-regular fa-calendar text-danger"></i>
+                                <strong>Miembro desde:</strong> {{ usuario.fecha_registro.strftime('%d/%m/%Y') }}
+                            </li>
+
+                        </ul>
+
+                        <div class="d-grid gap-2 mt-4">
+
+                            <a href="{{ url_for('catalogo') }}" class="btn btn-primary">
+                                <i class="fa-solid fa-car"></i> Ver catálogo
+                            </a>
+
+                            <a href="{{ url_for('carrito') }}" class="btn btn-outline-light">
+                                <i class="fa-solid fa-cart-shopping"></i> Mi carrito
+                                <span class="badge rounded-pill text-bg-danger">{{ cantidad_carrito }}</span>
+                            </a>
+
+                            <a href="{{ url_for('logout') }}" class="btn btn-outline-primary">
+                                <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
 
-            <h2 class="perfil-nombre">{{ usuario.nombre }}</h2>
 
-            <span class="badge rounded-pill text-bg-danger mb-3">{{ usuario.rol }}</span>
+            <!-- COLUMNA DERECHA: RESUMEN Y PEDIDOS -->
 
-            <ul class="list-group list-group-flush text-start my-3">
+            <div class="col-lg-8 d-flex flex-column gap-4">
 
-                <li class="list-group-item bg-transparent">
-                    <i class="fa-solid fa-envelope text-danger"></i>
-                    <strong>Correo:</strong> {{ usuario.correo }}
-                </li>
+                <!-- RESUMEN DE COMPRAS (CSS Grid propio) -->
 
-                <li class="list-group-item bg-transparent">
-                    <i class="fa-regular fa-calendar text-danger"></i>
-                    <strong>Miembro desde:</strong> {{ usuario.fecha_registro.strftime('%d/%m/%Y') }}
-                </li>
+                <div class="resumen-ventas mb-0">
 
-            </ul>
+                    <div class="resumen-tarjeta">
+                        <span><i class="fa-solid fa-receipt"></i> Compras realizadas</span>
+                        <strong>{{ resumen.compras }}</strong>
+                    </div>
+
+                    <div class="resumen-tarjeta">
+                        <span><i class="fa-solid fa-sack-dollar"></i> Total gastado</span>
+                        <strong>{{ resumen.total | moneda }}</strong>
+                    </div>
+
+                    <div class="resumen-tarjeta">
+                        <span><i class="fa-solid fa-boxes-stacked"></i> Piezas compradas</span>
+                        <strong>{{ resumen.piezas }}</strong>
+                    </div>
+
+                </div>
 
 
-            <!-- OPCIONES SEGÚN EL ROL -->
+                <!-- PEDIDOS ANTERIORES -->
 
-            <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+                <div class="card tarjeta-mc">
 
-                <a href="{{ url_for('catalogo') }}" class="btn btn-primary">
-                    <i class="fa-solid fa-car"></i> Ver catálogo
-                </a>
+                    <div class="card-body p-4">
 
-                {% if usuario.rol == "Administrador" %}
-                    <a href="{{ url_for('agregar_producto') }}" class="btn btn-primary">
-                        <i class="fa-solid fa-plus"></i> Agregar producto
-                    </a>
-                {% endif %}
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
 
-                {% if es_personal %}
-                    <a href="{{ url_for('ventas') }}" class="btn btn-primary">
-                        <i class="fa-solid fa-chart-line"></i> Ver ventas
-                    </a>
-                {% else %}
-                    <a href="{{ url_for('mis_compras') }}" class="btn btn-primary">
-                        <i class="fa-solid fa-bag-shopping"></i> Mis compras
-                    </a>
-                {% endif %}
+                            <h3 class="h5 mb-0">
+                                <i class="fa-solid fa-clock-rotate-left text-danger"></i> Pedidos anteriores
+                            </h3>
 
-                <a href="{{ url_for('logout') }}" class="btn btn-outline-primary">
-                    <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
-                </a>
+                            {% if hay_mas_pedidos %}
+                                <a href="{{ url_for('mis_compras') }}" class="btn btn-sm btn-outline-light">
+                                    Ver todos <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            {% endif %}
+
+                        </div>
+
+                        {% if pedidos %}
+
+                            <table class="table table-dark table-hover align-middle text-center tabla-mc tabla-historial mb-0">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Pedido</th>
+
+                                        <th>Fecha</th>
+
+                                        <th>Piezas</th>
+
+                                        <th>Total</th>
+
+                                        <th></th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    {% for pedido in pedidos %}
+
+                                        <tr>
+
+                                            <td data-label="Pedido" class="fw-bold">#{{ pedido.id }}</td>
+
+                                            <td data-label="Fecha">{{ pedido.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+
+                                            <td data-label="Piezas">{{ pedido.piezas }}</td>
+
+                                            <td data-label="Total" class="fw-bold">{{ pedido.total | moneda }}</td>
+
+                                            <td class="celda-quitar">
+                                                <a href="{{ url_for('ver_venta', venta_id=pedido.id) }}"
+                                                   class="btn btn-outline-light btn-sm">
+                                                    <i class="fa-solid fa-receipt"></i> Ver ticket
+                                                </a>
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        {% else %}
+
+                            <div class="text-center py-4">
+
+                                <i class="fa-solid fa-bag-shopping fa-2x text-secondary mb-2"></i>
+
+                                <p class="text-secondary mb-3">Todavía no has hecho ningún pedido.</p>
+
+                                <a href="{{ url_for('catalogo') }}" class="btn btn-primary btn-sm">
+                                    <i class="fa-solid fa-car"></i> Hacer mi primera compra
+                                </a>
+
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
 
             </div>
 
         </div>
 
-    </div>
+
+        <!-- SUGERENCIAS PARA EL CLIENTE -->
+
+        {% if sugerencias %}
+
+            <section class="mt-5">
+
+                <h2 class="titulo-seccion">
+                    <i class="fa-solid fa-lightbulb"></i> Sugerencias para ti
+                </h2>
+
+                <p class="text-secondary">
+                    Productos que todavía no tienes y que te pueden interesar.
+                </p>
+
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+                    {% for producto in sugerencias %}
+
+                        <div class="col">
+
+                            <article class="card h-100 tarjeta-producto">
+
+                                <a href="{{ url_for('producto', producto_id=producto.id) }}"
+                                   class="tarjeta-imagen">
+
+                                    {% if producto.imagen_base64 %}
+                                        <img
+                                            src="{{ producto.imagen_base64 }}"
+                                            class="card-img-top"
+                                            alt="{{ producto.nombre }}"
+                                        >
+                                    {% else %}
+                                        <span class="sin-imagen">
+                                            <i class="fa-regular fa-image fa-2x"></i><br>Sin imagen
+                                        </span>
+                                    {% endif %}
+
+                                </a>
+
+                                <div class="card-body d-flex flex-column gap-1">
+
+                                    <div class="d-flex flex-wrap gap-1">
+
+                                        <span class="badge text-bg-danger text-uppercase">
+                                            {{ producto.categoria }}
+                                        </span>
+
+                                        {% if producto.de_su_interes %}
+                                            <span class="badge text-bg-success">
+                                                <i class="fa-solid fa-heart"></i> Para ti
+                                            </span>
+                                        {% elif producto.vendidos > 0 %}
+                                            <span class="badge text-bg-warning">
+                                                <i class="fa-solid fa-fire"></i> Popular
+                                            </span>
+                                        {% else %}
+                                            <span class="badge text-bg-info">
+                                                <i class="fa-solid fa-star"></i> Nuevo
+                                            </span>
+                                        {% endif %}
+
+                                    </div>
+
+                                    <h3 class="card-title h6 mb-0">{{ producto.nombre }}</h3>
+
+                                    <p class="text-secondary small mb-0">{{ producto.marca }}</p>
+
+                                    <p class="precio mb-2">{{ producto.precio | moneda }}</p>
+
+                                    <a href="{{ url_for('producto', producto_id=producto.id) }}"
+                                       class="btn btn-primary btn-sm mt-auto">
+                                        <i class="fa-solid fa-eye"></i> Ver producto
+                                    </a>
+
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+    {% else %}
+
+        <!-- =========================================
+             PERFIL DEL PERSONAL (ADMIN / EMPLEADO)
+        ========================================== -->
+
+        <div class="card tarjeta-mc tarjeta-centrada text-center">
+
+            <div class="card-body p-4 p-md-5">
+
+                <div class="perfil-avatar mx-auto mb-3">
+                    {{ usuario.nombre[:1] | upper }}
+                </div>
+
+                <h2 class="perfil-nombre">{{ usuario.nombre }}</h2>
+
+                <span class="badge rounded-pill text-bg-danger mb-3">{{ usuario.rol }}</span>
+
+                <ul class="list-group list-group-flush text-start my-3">
+
+                    <li class="list-group-item bg-transparent">
+                        <i class="fa-solid fa-envelope text-danger"></i>
+                        <strong>Correo:</strong> {{ usuario.correo }}
+                    </li>
+
+                    <li class="list-group-item bg-transparent">
+                        <i class="fa-regular fa-calendar text-danger"></i>
+                        <strong>Miembro desde:</strong> {{ usuario.fecha_registro.strftime('%d/%m/%Y') }}
+                    </li>
+
+                </ul>
+
+
+                <!-- OPCIONES SEGÚN EL ROL -->
+
+                <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+
+                    <a href="{{ url_for('catalogo') }}" class="btn btn-primary">
+                        <i class="fa-solid fa-car"></i> Ver catálogo
+                    </a>
+
+                    {% if usuario.rol == "Administrador" %}
+                        <a href="{{ url_for('agregar_producto') }}" class="btn btn-primary">
+                            <i class="fa-solid fa-plus"></i> Agregar producto
+                        </a>
+                    {% endif %}
+
+                    <a href="{{ url_for('ventas') }}" class="btn btn-primary">
+                        <i class="fa-solid fa-chart-line"></i> Ver ventas
+                    </a>
+
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline-primary">
+                        <i class="fa-solid fa-right-from-bracket"></i> Cerrar sesión
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endif %}
 
 {% endblock %}
