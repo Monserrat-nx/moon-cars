@@ -1,5 +1,6 @@
 import os
 import base64
+from datetime import datetime
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 from flask_mysqldb import MySQL
 import MySQLdb
@@ -35,10 +36,8 @@ PRODUCTOS_POR_SECCION = 5
 @app.route("/")
 def inicio():
 
-    # La primera vez que alguien entra ve la pantalla de inicio de sesión.
-    # Si inicia sesión o elige "Continuar sin cuenta", ya ve la página normal.
-    if "usuario_id" not in session and not session.get("invitado"):
-        return redirect(url_for("login"))
+    # La página abre directamente en el inicio (con o sin sesión).
+    # Para entrar a su cuenta, el usuario usa el botón "Iniciar sesión" del menú.
 
     # Productos destacados por categoría, sacados de la BD
     secciones = []
@@ -360,10 +359,115 @@ def perfil():
     if not usuario:
         return redirect(url_for("logout"))
 
+    # El personal (admin / empleado) solo ve sus datos
+    if es_personal():
+        return render_template(
+            "perfil.html",
+            usuario=usuario
+        )
+
+    # El cliente además ve su resumen, pedidos anteriores y sugerencias
+    pedidos = []
+    sugerencias = []
+
+    try:
+        pedidos = consultar_ventas(cliente_id=session["usuario_id"])
+
+        sugerencias = obtener_sugerencias(session["usuario_id"])
+
+    except MySQLdb.Error as error:
+        print("Error al cargar el panel del cliente:", error)
+
+        flash("No se pudo cargar tu historial de compras.", "error")
+
+    resumen = {
+        "compras": len(pedidos),
+        "total": sum(pedido["total"] for pedido in pedidos),
+        "piezas": sum(pedido["piezas"] for pedido in pedidos)
+    }
+
     return render_template(
         "perfil.html",
-        usuario=usuario
+        usuario=usuario,
+        saludo=saludo_segun_hora(),
+        resumen=resumen,
+        pedidos=pedidos[:PEDIDOS_EN_PERFIL],
+        hay_mas_pedidos=len(pedidos) > PEDIDOS_EN_PERFIL,
+        sugerencias=sugerencias
     )
+
+
+# Cuántos pedidos anteriores y sugerencias se muestran en el perfil
+PEDIDOS_EN_PERFIL = 5
+SUGERENCIAS_EN_PERFIL = 4
+
+
+def saludo_segun_hora():
+    """Buenos días / Buenas tardes / Buenas noches según la hora del servidor."""
+
+    hora = datetime.now().hour
+
+    if 5 <= hora < 12:
+        return "Buenos días"
+
+    if 12 <= hora < 19:
+        return "Buenas tardes"
+
+    return "Buenas noches"
+
+
+def obtener_sugerencias(cliente_id):
+    """Productos con stock que el cliente todavía no ha comprado.
+
+    Orden: primero los de las categorías que el cliente ya compra
+    ("Para ti"), después los más vendidos ("Popular") y al final
+    los más nuevos. Consulta fija y parametrizada."""
+
+    cursor = database.connection.cursor(MySQLdb.cursors.DictCursor)
+
+    cursor.execute(
+        """
+        SELECT p.id, p.nombre, p.marca, p.precio, p.stock,
+               p.imagen, p.imagen_tipo, c.nombre AS categoria,
+               COALESCE(vendidos.total, 0) AS vendidos,
+               p.categoria_id IN (
+                   SELECT pc.categoria_id
+                   FROM detalle_venta dc
+                   INNER JOIN ventas vc ON vc.id = dc.venta_id
+                   INNER JOIN productos pc ON pc.id = dc.producto_id
+                   WHERE vc.cliente_id = %s
+               ) AS de_su_interes
+        FROM productos p
+        INNER JOIN categorias c ON c.id = p.categoria_id
+        LEFT JOIN (
+            SELECT producto_id, SUM(cantidad) AS total
+            FROM detalle_venta
+            GROUP BY producto_id
+        ) vendidos ON vendidos.producto_id = p.id
+        WHERE p.stock > 0
+          AND p.id NOT IN (
+              SELECT d.producto_id
+              FROM detalle_venta d
+              INNER JOIN ventas v ON v.id = d.venta_id
+              WHERE v.cliente_id = %s
+          )
+        ORDER BY de_su_interes DESC, vendidos DESC, p.id DESC
+        LIMIT %s
+        """,
+        (cliente_id, cliente_id, SUGERENCIAS_EN_PERFIL)
+    )
+
+    sugerencias = cursor.fetchall()
+
+    cursor.close()
+
+    for producto in sugerencias:
+        producto["imagen_base64"] = imagen_a_base64(
+            producto["imagen"],
+            producto["imagen_tipo"]
+        )
+
+    return sugerencias
 
 
 # =========================
