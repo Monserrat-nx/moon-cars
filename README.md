@@ -148,3 +148,16 @@ Lanza 73 ataques contra las rutas de la aplicación; todos deben salir como **PA
 | Nombre | GitHub |
 |---|---|
 | Neylan Monserrat Márquez Urzúa | [@Monserrat-nx](https://github.com/Monserrat-nx) |
+
+---
+
+## Créditos de imágenes
+
+Las fotos de los productos de prueba están guardadas dentro de `database/carros.sql`.
+
+| Producto | Foto | Autor | Licencia |
+|---|---|---|---|
+| Llanta Michelin | [Ford Wheel with Michelin Primacy AS Tire](https://commons.wikimedia.org/wiki/File:Ford_Wheel_with_Michelin_Primacy_AS_Tire.jpg) | TaurusEmerald | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Batería LTH | [Photo-CarBattery](https://commons.wikimedia.org/wiki/File:Photo-CarBattery.jpg) | Shaddack | Dominio público |
+
+Fuente: [Wikimedia Commons](https://commons.wikimedia.org). Las imágenes se redujeron a 960 px de ancho.
